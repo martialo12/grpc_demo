@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package notifications;
+
+service NotificationService {
+  rpc StreamOrderStatus (StatusRequest) returns (stream StatusUpdate) {}
+}
+
+message StatusRequest {
+  string order_id = 1;
+}
+
+message StatusUpdate {
+  string order_id = 1;
+  string status = 2;
+  string timestamp = 3;
+}
